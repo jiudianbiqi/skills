@@ -1,0 +1,13 @@
+# Codex 内置系统 Skill（本机管理，不进版本库）
+.system/
+
+# 本机外部软件链接（如网易 UU 插件）
+netease-uu-booster
+
+# 凭据与临时
+.env
+.env.*
+*.key
+*.pem
+.DS_Store
+Thumbs.db
