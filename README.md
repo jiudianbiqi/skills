@@ -12,6 +12,12 @@
 
 **重要：每个 Skill 目录都是独立完整的，互不依赖。你只需要哪个，就只拉取哪个目录，不用把整个仓库都拉下来。**
 
+## 大脑与手（与 ai-memory 的关系）
+
+- **大脑 = [`ai-memory`](https://github.com/jiudianbiqi/ai-memory)（私有）**：存身份、沟通偏好、工程观、当前待办，负责**判断该做什么、什么时候该出手**；其 `SKILLS.md` 是指向本仓库的手索引。
+- **手 = 本仓库 `my_skills`**：存全部通用 Skill，负责**怎么把任务做好**。
+- **收编规则**：不管是网上下载的还是自己写的 Skill，一律收进本仓库，再同步更新 `ai-memory/SKILLS.md`；思考 + 动手才是完整的人。
+
 ---
 
 ## 每个 Skill 是干什么的（简单版）
@@ -82,6 +88,25 @@ Copy-Item -Recurse -Force ".\perf-refactor" "$env:USERPROFILE\.workbuddy\skills\
 # Windows（PowerShell）- Claude Code 用户技能目录
 Copy-Item -Recurse -Force ".\perf-refactor" "$env:USERPROFILE\.claude\skills\"
 ```
+
+---
+
+## 给 AI 的决策指南（怎么使用、什么时候用、什么场景用）
+
+AI 拿到任务后**先读 `ai-memory` 的 `ME.md` / `AGENTS.md` 判断身份与约束，再按下面的任务反查表选 Skill**：命中就拉取对应目录、按 `SKILL.md` 的步骤与提示词模板执行；没命中就直接做，不要硬套。
+
+| 接到的任务 / 场景 | 该用哪个 Skill | 怎么用（一句话） | 什么时候不要用 |
+|---|---|---|---|
+| 只有一句模糊需求，想升级成高质量提示词 | [`wish-prompt`](./wish-prompt/SKILL.md) | 改写成「量化目标 + 硬底线 + 实证交付」，可直接复制 `references/prompt-library.md` | 需求已经明确可执行的 |
+| 从 0 起新需求 / 新项目、接手陌生业务，要可靠设计文档 | [`spec-forge`](./spec-forge/SKILL.md) | 走六步：访谈 → grilling → brainstorming → 毒舌审 → 修订 → 复审 | 只改一行代码的小修 |
+| 说不清想要什么、只会说「感觉不对」，或要学新领域术语 | [`vocab-coach`](./vocab-coach/SKILL.md) | 按影响力给专家术语 + 人话解释 + 把模糊需求改写成精确指令 | 术语已经明确的 |
+| 论文 / 报告压缩润色、纪要 / 周报一页化、答辩预测、方案对比 | [`wish-writing`](./wish-writing/SKILL.md) | 按「不编造数据文献、保留关键信息」压缩并给删减说明 | 代码类任务 |
+| 接口 / 页面 / 查询太慢、代码臃肿、要根因重构 | [`perf-refactor`](./perf-refactor/SKILL.md) | **先建基准**再改，给 100 倍 / 删一半目标与前后对比数据 | 没有基准、不能验收的盲改 |
+| 报错 / 偶现 Bug、要补测试或挖不变量 | [`bug-test`](./bug-test/SKILL.md) | 先写修复前会失败的复现用例，再定位根因，沉淀属性 / 回归测试 | 纯配置或环境问题 |
+| 评审架构 / 方案 / 代码，或接手陌生代码先要架构讲解 | [`code-review`](./code-review/SKILL.md) | 红队视角找隐含假设、边界、并发 / 安全 / 性能风险，按 P0/P1/P2 列 | 直接动手实现 |
+| 用户要离开，让 AI 过夜 / 无人值守连续做完 | [`autopilot`](./autopilot/SKILL.md) | 先写清目标、验收、决策日志、提交权限、卡住停规则，再循环到通过 | 需要人工决策的敏感操作 |
+
+**使用三步**：① 读 `SKILL.md`（含 YAML frontmatter 的触发条件与底线）→ ② 按其执行步骤、提示词模板与交付格式干活 → ③ 产出新经验或习惯变化，写回 `ai-memory` 的 `ME.md` / `HISTORY.md` 并 `sync.sh push`。
 
 ---
 
@@ -166,6 +191,14 @@ git checkout main && git merge --no-ff dev
 git push origin main dev
 ```
 
+## 新 Skill 收编规则（网上下载或自己写都适用）
+
+1. **目录自包含**：`<skill-name>/SKILL.md`，顶部 YAML frontmatter 含 `name` / `description`（描述里写清触发词），可选 `agent_created: true` 与 `references/`；不得依赖其他 Skill 目录。
+2. **更新本 README**：目录结构表、决策指南表、技能总览表、常用场景示例、版本记录。
+3. **同步大脑**：在 `ai-memory/SKILLS.md` 决策表加一行；两仓各自推送，再在本机运行 `bash ~/.ai-memory/sync.sh push` 分发大脑。
+4. **提交信息格式**（参考本仓库历史）：`docs: <skill-name> <一句话说明>`，例如 `docs: spec-forge 执行前检查并安装 grilling/brainstorming`；其他类型用 `<type>: <skill-name> <说明>`。
+5. 禁止 `git push --force`；改动已有 Skill 时提交信息同样带 Skill 名。
+
 ---
 
 ## 版本记录
@@ -174,3 +207,4 @@ git push origin main dev
 |---|---|---|
 | `v1.0.0` | 2026-12-21 | 初始化 7 个许愿式提示词 Skill 与 README（wish-prompt / perf-refactor / bug-test / code-review / autopilot / vocab-coach / wish-writing）；补充 README 仓库定位、每个 Skill 简单说明、单 Skill 拉取方式，并适配通用 Agent 使用说明（WorkBuddy / Claude Code / Cursor / ChatGPT 等） |
 | `v1.1.0` | 2026-12-26 | 新增 `spec-forge`（规格锻造：访谈 → grilling → brainstorming → 毒舌 → 修订 → 复审，产出经得起挑刺的设计文档）；README 同步 Skill 清单、总览表、目录结构 |
+| `v1.2.0` | 2026-12-27 | 与 `ai-memory` 建立「大脑 → 手」关联；README 新增决策指南（按任务反查怎么使用 / 何时使用 / 适用场景）与新 Skill 收编规则、提交信息格式 |
