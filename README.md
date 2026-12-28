@@ -48,7 +48,6 @@
 - **`spec-forge`**：规格锻造。把模糊需求锻造成经得起挑刺的设计文档：访谈建背景 → grilling 压决策 → brainstorming 出 spec → 毒舌压力测试 → 修订 → 复审（最多 2 轮）；带退出条件、客观风险判据和回退出口。
 - **`qq-email`**：QQ 邮箱收发（IMAP/SMTP，Node.js 脚本，凭据从环境变量读取）；发信、收信、查看正文、转发。
 - **`diagram-generation`**：生成自包含 HTML 架构图，用于 PR、任务计划或架构讲解的可视化。
-- **`image-analysis`**：图片分析与识别（OCR、物体识别、场景理解），本地图和网络图均支持。
 - **`markitdown`**：把 PDF / DOCX / PPTX / XLSX / 图片 / 音频 / HTML 等文件转成 Markdown（含 OCR 与转录）。
 - **`ui-ux-pro-max`**：Web / 移动端 UI/UX 设计知识库（风格、配色、字体、布局、图表与 10 种技术栈建议），用于规划、设计、评审与改进界面代码。
 
@@ -128,7 +127,6 @@ AI 拿到任务后**先读 `ai-memory` 的 `ME.md` / `AGENTS.md` 判断身份与
 | 用户要离开，让 AI 过夜 / 无人值守连续做完 | [`autopilot`](./autopilot/SKILL.md) | 先写清目标、验收、决策日志、提交权限、卡住停规则，再循环到通过 | 需要人工决策的敏感操作 |
 | 收发 QQ 邮件（发信 / 查收 / 转发） | [`qq-email`](./qq-email/SKILL.md) | 用 Node.js 脚本走 IMAP/SMTP，凭据读环境变量 `QQ_EMAIL_ACCOUNT` / `QQ_EMAIL_AUTH_CODE` | 其他邮箱 |
 | 画架构图 / 数据流图 / PR 配图 | [`diagram-generation`](./diagram-generation/SKILL.md) | 生成自包含 HTML 图，可直接嵌入 PR 或设计文档 | 纯文字说明 |
-| 用户发图或要求识别图片 / OCR | [`image-analysis`](./image-analysis/SKILL.md) | 分析本地图与网络图，输出识别与场景理解 | 纯文本任务 |
 | 把 PDF / Office / 音视频 / 网页转成 Markdown | [`markitdown`](./markitdown/SKILL.md) | 调用转换工具保留结构，图片走 OCR、音频走转录 | 需要高保真原版式 |
 | 设计 / 评审 / 改进 Web 或移动端界面 | [`ui-ux-pro-max`](./ui-ux-pro-max/SKILL.md) | 按风格、配色、字体、布局与 UX 准则给出可落地建议 | 后端逻辑任务 |
 
@@ -150,7 +148,6 @@ AI 拿到任务后**先读 `ai-memory` 的 `ME.md` / `AGENTS.md` 判断身份与
 | [`spec-forge`](./spec-forge/SKILL.md) | 需求锻造 → 设计文档 | 从 0 起新需求/新项目、接手完全不懂的业务、要一份经得起挑刺的设计 spec；访谈 → grilling 压决策 → brainstorming 出 spec → 毒舌审 → 修订 → 复审 | “/spec-forge”“走一遍需求锻造”“帮我做需求分析到设计文档” |
 | [`qq-email`](./qq-email/SKILL.md) | QQ 邮箱收发 | 发信、收信、查看正文、转发；凭据从环境变量读取 | “发邮件”“查收 QQ 邮箱”“转发邮件” |
 | [`diagram-generation`](./diagram-generation/SKILL.md) | HTML 架构图生成 | 生成自包含 HTML 可视化，用于 PR、任务计划、架构讲解 | “画架构图”“画数据流图” |
-| [`image-analysis`](./image-analysis/SKILL.md) | 图片分析与 OCR | 本地 / 网络图片的 OCR、物体识别、场景理解 | “看图”“识别图片”“OCR” |
 | [`markitdown`](./markitdown/SKILL.md) | 文档转 Markdown | PDF / Office / 图片 / 音频 / HTML / ZIP 等转 Markdown | “把 PDF 转 md”“提取文档内容” |
 | [`ui-ux-pro-max`](./ui-ux-pro-max/SKILL.md) | UI/UX 设计知识库 | 风格、配色、字体、图表与 UX 准则，覆盖 10 种技术栈 | “设计界面”“优化 UI”“配色方案” |
 
@@ -173,7 +170,6 @@ skills/
 ├── spec-forge/SKILL.md
 ├── qq-email/SKILL.md
 ├── diagram-generation/SKILL.md
-├── image-analysis/SKILL.md
 ├── markitdown/SKILL.md
 ├── ui-ux-pro-max/SKILL.md
 └── .gitignore
@@ -246,3 +242,4 @@ git push origin main dev
 | `v1.1.0` | 2026-12-26 | 新增 `spec-forge`（规格锻造：访谈 → grilling → brainstorming → 毒舌 → 修订 → 复审，产出经得起挑刺的设计文档）；README 同步 Skill 清单、总览表、目录结构 |
 | `v1.2.0` | 2026-12-27 | 与 `ai-memory` 建立「大脑 → 手」关联；README 新增决策指南（按任务反查怎么使用 / 何时使用 / 适用场景）与新 Skill 收编规则、提交信息格式 |
 | `v1.3.0` | 2026-12-27 | 仓库由 `my_skills` 改名为 `skills`；公共目录定为 `D:\skills`，WorkBuddy / Claude Code / Codex 三端 `skills/` 全部目录联接指向它；收编各端独有 Skill（qq-email / diagram-generation / image-analysis / markitdown / ui-ux-pro-max），共 13 个 Skill |
+| `v1.4.0` | 2026-12-28 | 移除 `image-analysis` Skill（模型原生多模态已覆盖图片识别与 OCR，且顺带清理其中的明文 API key）；现共 12 个 Skill |
