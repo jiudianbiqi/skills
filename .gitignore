@@ -1,0 +1,19 @@
+# Codex 内置系统 Skill（本机管理，不进版本库）
+.system/
+
+# 本机外部软件链接（如网易 UU 插件）
+netease-uu-booster
+
+# 凭据与本机配置（绝不入库）
+**/config.json
+.env
+.env.*
+*.key
+*.pem
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+.DS_Store
+Thumbs.db

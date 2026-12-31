@@ -1,4 +1,4 @@
-# my_skills · 许愿式提示词技能库
+# skills · 许愿式提示词技能库与通用技能库
 
 ## 这个仓库是干什么的
 
@@ -12,7 +12,40 @@
 
 **重要：每个 Skill 目录都是独立完整的，互不依赖。你只需要哪个，就只拉取哪个目录，不用把整个仓库都拉下来。**
 
+## 大脑与手（与 ai-memory 的关系）
+
+- **大脑 = [`ai-memory`](https://github.com/jiudianbiqi/ai-memory)（私有）**：存身份、沟通偏好、工程观、当前待办，负责**判断该做什么、什么时候该出手**；其 `SKILLS.md` 是指向本仓库的手索引。
+- **手 = 本仓库 `skills`**：存全部通用 Skill，负责**怎么把任务做好**。
+- **收编规则**：不管是网上下载的还是自己写的 Skill，一律收进本仓库，再同步更新 `ai-memory/SKILLS.md`；思考 + 动手才是完整的人。
+
 ---
+
+## 公共目录与三端联接（本机唯一实体）
+
+本机唯一实体是 `D:\skills`（本仓库的本地克隆）。WorkBuddy、Claude Code、Codex 各自的 `skills/` 目录都是**指向 `D:\skills` 的目录联接（junction）**，不产生 C 盘副本，改一次三端同时生效：
+
+| Agent | skills 路径 | 指向 |
+|---|---|---|
+| WorkBuddy | `~/.workbuddy/skills` | `D:\skills` |
+| Claude Code | `~/.claude/skills` | `D:\skills` |
+| Codex | `~/.codex/skills` | `D:\skills` |
+
+- **在 WorkBuddy 图形界面下载 Skill**：文件会直接落进 `D:\skills`，三端立即可见，无需手动复制。
+- 下载后仍要走下方「新 Skill 收编规则」：补 README 决策表与 `ai-memory/SKILLS.md`，commit + push，另一台电脑才能用上。
+- `.system/`（Codex 内置系统 Skill）与 `netease-uu-booster`（UU 外部链接）由 `.gitignore` 挡住，不进版本库。
+
+---
+
+## 按任务找 Skill
+
+| 类别 | 搜索词 | Skill |
+|---|---|---|
+| 需求与表达 | 提示词、需求规格、术语、写作与周报 | [wish-prompt](./wish-prompt/SKILL.md)、[spec-forge](./spec-forge/SKILL.md)、[vocab-coach](./vocab-coach/SKILL.md)、[wish-writing](./wish-writing/SKILL.md) |
+| 开发与质量 | 修复、回归、基准、重构、审查 | [bug-test](./bug-test/SKILL.md)、[perf-refactor](./perf-refactor/SKILL.md)、[code-review](./code-review/SKILL.md) |
+| 界面与可视化 | 新界面选型、已有页面打磨、架构图 | [ui-ux-pro-max](./ui-ux-pro-max/SKILL.md)、[impeccable](./impeccable/SKILL.md)、[diagram-generation](./diagram-generation/SKILL.md) |
+| 执行与办公 | 无人值守、文档转换、邮件 | [autopilot](./autopilot/SKILL.md)、[markitdown](./markitdown/SKILL.md)、[qq-email](./qq-email/SKILL.md) |
+
+新项目选择设计风格、配色和字体，优先查 `ui-ux-pro-max`；已有页面需要评审视觉层次、按钮、留白或移动端可读性，优先查 `impeccable`；架构图和数据流图查 `diagram-generation`。
 
 ## 每个 Skill 是干什么的（简单版）
 
@@ -24,6 +57,11 @@
 - **`vocab-coach`**：专业词汇教练。你说不清想要什么、只能说“感觉不对”时，它教你该领域的精确术语，并把模糊需求改写成可执行的精确指令。
 - **`wish-writing`**：非代码写作与答辩。论文/报告压缩润色、会议纪要/周报一页纸、答辩评委问题预测、方案对比决策；坚持不编造数据与文献。
 - **`spec-forge`**：规格锻造。把模糊需求锻造成经得起挑刺的设计文档：访谈建背景 → grilling 压决策 → brainstorming 出 spec → 毒舌压力测试 → 修订 → 复审（最多 2 轮）；带退出条件、客观风险判据和回退出口。
+- **`qq-email`**：QQ 邮箱收发（IMAP/SMTP，Node.js 脚本，凭据从环境变量读取）；发信、收信、查看正文、转发。
+- **`diagram-generation`**：生成自包含 HTML 架构图，用于 PR、任务计划或架构讲解的可视化。
+- **`markitdown`**：把 PDF / DOCX / PPTX / XLSX / 图片 / 音频 / HTML 等文件转成 Markdown（含 OCR 与转录）。
+- **`impeccable`**：评审并打磨现有界面的视觉层次、响应式布局和可访问性。
+- **`ui-ux-pro-max`**：Web / 移动端 UI/UX 设计知识库（风格、配色、字体、布局、图表与 10 种技术栈建议），用于规划、设计、评审与改进界面代码。
 
 ---
 
@@ -36,8 +74,8 @@
 以只拉取 `perf-refactor` 为例：
 
 ```bash
-git clone --no-checkout --filter=blob:none https://github.com/jiudianbiqi/my_skills.git
-cd my_skills
+git clone --no-checkout --filter=blob:none https://github.com/jiudianbiqi/skills.git
+cd skills
 git sparse-checkout init --cone
 git sparse-checkout set perf-refactor
 git checkout main
@@ -85,6 +123,31 @@ Copy-Item -Recurse -Force ".\perf-refactor" "$env:USERPROFILE\.claude\skills\"
 
 ---
 
+## 给 AI 的决策指南（怎么使用、什么时候用、什么场景用）
+
+AI 拿到任务后**先读 `ai-memory` 的 `ME.md` / `AGENTS.md` 判断身份与约束，再按下面的任务反查表选 Skill**：命中先说明名称、用途、匹配理由，等用户确认后再读取对应目录、按 `SKILL.md` 的步骤与提示词模板执行；没命中就直接做，不要硬套。
+
+| 接到的任务 / 场景 | 该用哪个 Skill | 怎么用（一句话） | 什么时候不要用 |
+|---|---|---|---|
+| 只有一句模糊需求，想升级成高质量提示词 | [`wish-prompt`](./wish-prompt/SKILL.md) | 改写成「量化目标 + 硬底线 + 实证交付」，可直接复制 `references/prompt-library.md` | 需求已经明确可执行的 |
+| 从 0 起新需求 / 新项目、接手陌生业务，要可靠设计文档 | [`spec-forge`](./spec-forge/SKILL.md) | 走六步：访谈 → grilling → brainstorming → 毒舌审 → 修订 → 复审 | 只改一行代码的小修 |
+| 说不清想要什么、只会说「感觉不对」，或要学新领域术语 | [`vocab-coach`](./vocab-coach/SKILL.md) | 按影响力给专家术语 + 人话解释 + 把模糊需求改写成精确指令 | 术语已经明确的 |
+| 论文 / 报告压缩润色、纪要 / 周报一页化、答辩预测、方案对比 | [`wish-writing`](./wish-writing/SKILL.md) | 按「不编造数据文献、保留关键信息」压缩并给删减说明 | 代码类任务 |
+| 接口 / 页面 / 查询太慢、代码臃肿、要根因重构 | [`perf-refactor`](./perf-refactor/SKILL.md) | **先建基准**再改，给 100 倍 / 删一半目标与前后对比数据 | 没有基准、不能验收的盲改 |
+| 报错 / 偶现 Bug、要补测试或挖不变量 | [`bug-test`](./bug-test/SKILL.md) | 先写修复前会失败的复现用例，再定位根因，沉淀属性 / 回归测试 | 纯配置或环境问题 |
+| 评审架构 / 方案 / 代码，或接手陌生代码先要架构讲解 | [`code-review`](./code-review/SKILL.md) | 红队视角找隐含假设、边界、并发 / 安全 / 性能风险，按 P0/P1/P2 列 | 直接动手实现 |
+| 用户要离开，让 AI 过夜 / 无人值守连续做完 | [`autopilot`](./autopilot/SKILL.md) | 先写清目标、验收、决策日志、提交权限、卡住停规则，再循环到通过 | 需要人工决策的敏感操作 |
+| 收发 QQ 邮件（发信 / 查收 / 转发） | [`qq-email`](./qq-email/SKILL.md) | 用 Node.js 脚本走 IMAP/SMTP，凭据读环境变量 `QQ_EMAIL_ACCOUNT` / `QQ_EMAIL_AUTH_CODE` | 其他邮箱 |
+| 画架构图 / 数据流图 / PR 配图 | [`diagram-generation`](./diagram-generation/SKILL.md) | 生成自包含 HTML 图，可直接嵌入 PR 或设计文档 | 纯文字说明 |
+| 把 PDF / Office / 音视频 / 网页转成 Markdown | [`markitdown`](./markitdown/SKILL.md) | 调用转换工具保留结构，图片走 OCR、音频走转录 | 需要高保真原版式 |
+| 已有页面需要视觉诊断、层次调整或交付前打磨 | [impeccable](./impeccable/SKILL.md) | 按目标用户和屏幕尺寸定位问题，给出具体修改 | 纯后端任务 |
+| 设计 / 评审 / 改进 Web 或移动端界面 | [impeccable](./impeccable/SKILL.md) | 前端视觉评审与打磨 | 已有界面的排版、层次、响应式与可访问性 | “页面太挤”“报名按钮不突出”“手机端评审” |
+| [`ui-ux-pro-max`](./ui-ux-pro-max/SKILL.md) | 按风格、配色、字体、布局与 UX 准则给出可落地建议 | 后端逻辑任务 |
+
+**使用三步**：① 用户确认后读 `SKILL.md`（含 YAML frontmatter 的触发条件与底线）→ ② 按其执行步骤、提示词模板与交付格式干活 → ③ 产出新经验或习惯变化，写回 `ai-memory` 的 `ME.md` / `HISTORY.md` 并 `sync.sh push`。
+
+---
+
 ## 技能总览：什么时候用哪个
 
 | Skill | 一句话定位 | 什么时候用 / 适用场景 | 典型触发词 |
@@ -97,13 +160,17 @@ Copy-Item -Recurse -Force ".\perf-refactor" "$env:USERPROFILE\.claude\skills\"
 | [`vocab-coach`](./vocab-coach/SKILL.md) | 词汇即能力（专家术语教练） | 说不清想要什么，只会说“感觉不对”；进入新领域想快速掌握术语；把模糊需求改写成精确指令 | “教我术语”“怎么描述”“学新词”“需求写不精确”“读字典” |
 | [`wish-writing`](./wish-writing/SKILL.md) | 非代码写作与答辩 | 论文/报告压缩润色；会议纪要/周报一页纸；答辩评委问题预测；技术方案对比；坚持不编造数据与文献 | “压缩论文”“整理纪要”“写周报”“答辩准备”“评委可能问什么” |
 | [`spec-forge`](./spec-forge/SKILL.md) | 需求锻造 → 设计文档 | 从 0 起新需求/新项目、接手完全不懂的业务、要一份经得起挑刺的设计 spec；访谈 → grilling 压决策 → brainstorming 出 spec → 毒舌审 → 修订 → 复审 | “/spec-forge”“走一遍需求锻造”“帮我做需求分析到设计文档” |
+| [`qq-email`](./qq-email/SKILL.md) | QQ 邮箱收发 | 发信、收信、查看正文、转发；凭据从环境变量读取 | “发邮件”“查收 QQ 邮箱”“转发邮件” |
+| [`diagram-generation`](./diagram-generation/SKILL.md) | HTML 架构图生成 | 生成自包含 HTML 可视化，用于 PR、任务计划、架构讲解 | “画架构图”“画数据流图” |
+| [`markitdown`](./markitdown/SKILL.md) | 文档转 Markdown | PDF / Office / 图片 / 音频 / HTML / ZIP 等转 Markdown | “把 PDF 转 md”“提取文档内容” |
+| [`ui-ux-pro-max`](./ui-ux-pro-max/SKILL.md) | UI/UX 设计知识库 | 风格、配色、字体、图表与 UX 准则，覆盖 10 种技术栈 | “设计界面”“优化 UI”“配色方案” |
 
 ---
 
 ## 目录结构
 
 ```text
-my_skills/
+skills/
 ├── README.md
 ├── wish-prompt/
 │   ├── SKILL.md
@@ -114,7 +181,13 @@ my_skills/
 ├── autopilot/SKILL.md
 ├── vocab-coach/SKILL.md
 ├── wish-writing/SKILL.md
-└── spec-forge/SKILL.md
+├── spec-forge/SKILL.md
+├── qq-email/SKILL.md
+├── diagram-generation/SKILL.md
+├── markitdown/SKILL.md
+├── impeccable/  # SKILL.md、reference/、scripts/、agents/ 和上游许可
+├── ui-ux-pro-max/SKILL.md
+└── .gitignore
 ```
 
 每个 Skill 的 `SKILL.md` 包含：YAML frontmatter（`name` / `description` / `agent_created`）、一句话介绍、适用场景、执行步骤、可直接复制的提示词模板、底线与反作弊规则、交付格式。
@@ -122,6 +195,8 @@ my_skills/
 ---
 
 ## 常用场景示例
+
+- 活动页评审 → “用 impeccable 看这个手机报名页，指出最影响报名的两个问题，先给建议。”
 
 - 优化慢接口 → 触发 `perf-refactor`：“这个接口太慢了，帮我按 100 倍目标优化，先给基准数据。”
 - 修一个偶现 Bug → 触发 `bug-test`：“这个 Bug 偶现，帮我找根因并变成属性测试。”
@@ -145,7 +220,7 @@ my_skills/
 
 ## Git 工作流
 
-远程仓库：`https://github.com/jiudianbiqi/my_skills.git`。
+远程仓库：`https://github.com/jiudianbiqi/skills.git`。
 
 - `main`：稳定主干（只接收合并）
 - `dev`：日常集成分支
@@ -166,6 +241,14 @@ git checkout main && git merge --no-ff dev
 git push origin main dev
 ```
 
+## 新 Skill 收编规则（网上下载或自己写都适用）
+
+1. **目录自包含**：`<skill-name>/SKILL.md`，顶部 YAML frontmatter 含 `name` / `description`（描述里写清触发词），可选 `agent_created: true` 与 `references/`；不得依赖其他 Skill 目录。**在 WorkBuddy 图形界面下载时会自动落进 `D:\skills\<skill-name>\`，直接从第 2 步开始。**
+2. **更新本 README**：简单版说明、目录结构、决策指南表、技能总览表、常用场景示例、版本记录。
+3. **同步大脑**：在 `ai-memory/SKILLS.md` 决策表加一行；`D:\skills` 与 `~/.ai-memory` 各自推送，再在本机运行 `bash ~/.ai-memory/sync.sh push` 分发大脑。
+4. **提交信息格式**（参考本仓库历史）：`docs: <skill-name> <一句话说明>`，例如 `docs: spec-forge 执行前检查并安装 grilling/brainstorming`；其他类型用 `<type>: <skill-name> <说明>`。
+5. 禁止 `git push --force`；改动已有 Skill 时提交信息同样带 Skill 名。
+
 ---
 
 ## 版本记录
@@ -174,3 +257,7 @@ git push origin main dev
 |---|---|---|
 | `v1.0.0` | 2026-12-21 | 初始化 7 个许愿式提示词 Skill 与 README（wish-prompt / perf-refactor / bug-test / code-review / autopilot / vocab-coach / wish-writing）；补充 README 仓库定位、每个 Skill 简单说明、单 Skill 拉取方式，并适配通用 Agent 使用说明（WorkBuddy / Claude Code / Cursor / ChatGPT 等） |
 | `v1.1.0` | 2026-12-26 | 新增 `spec-forge`（规格锻造：访谈 → grilling → brainstorming → 毒舌 → 修订 → 复审，产出经得起挑刺的设计文档）；README 同步 Skill 清单、总览表、目录结构 |
+| `v1.2.0` | 2026-12-27 | 与 `ai-memory` 建立「大脑 → 手」关联；README 新增决策指南（按任务反查怎么使用 / 何时使用 / 适用场景）与新 Skill 收编规则、提交信息格式 |
+| `v1.3.0` | 2026-12-27 | 仓库由 `my_skills` 改名为 `skills`；公共目录定为 `D:\skills`，WorkBuddy / Claude Code / Codex 三端 `skills/` 全部目录联接指向它；收编各端独有 Skill（qq-email / diagram-generation / image-analysis / markitdown / ui-ux-pro-max），共 13 个 Skill |
+| `v1.4.0` | 2026-12-28 | 移除 `image-analysis` Skill（模型原生多模态已覆盖图片识别与 OCR，且顺带清理其中的明文 API key）；现共 12 个 Skill |
+| 未发版 | 2026-12-31 | 收编 [impeccable 4.13.22](https://github.com/pbakaus/impeccable/tree/98b3a9d307d5e2477bac5fba66b557c8728bf3ad/.agents/skills/impeccable)，保留上游 LICENSE 与 NOTICE；13 项技能按四类检索。 |
