@@ -36,6 +36,17 @@
 
 ---
 
+## 按任务找 Skill
+
+| 类别 | 搜索词 | Skill |
+|---|---|---|
+| 需求与表达 | 提示词、需求规格、术语、写作与周报 | [wish-prompt](./wish-prompt/SKILL.md)、[spec-forge](./spec-forge/SKILL.md)、[vocab-coach](./vocab-coach/SKILL.md)、[wish-writing](./wish-writing/SKILL.md) |
+| 开发与质量 | 修复、回归、基准、重构、审查 | [bug-test](./bug-test/SKILL.md)、[perf-refactor](./perf-refactor/SKILL.md)、[code-review](./code-review/SKILL.md) |
+| 界面与可视化 | 新界面选型、已有页面打磨、架构图 | [ui-ux-pro-max](./ui-ux-pro-max/SKILL.md)、[impeccable](./impeccable/SKILL.md)、[diagram-generation](./diagram-generation/SKILL.md) |
+| 执行与办公 | 无人值守、文档转换、邮件 | [autopilot](./autopilot/SKILL.md)、[markitdown](./markitdown/SKILL.md)、[qq-email](./qq-email/SKILL.md) |
+
+新项目选择设计风格、配色和字体，优先查 `ui-ux-pro-max`；已有页面需要评审视觉层次、按钮、留白或移动端可读性，优先查 `impeccable`；架构图和数据流图查 `diagram-generation`。
+
 ## 每个 Skill 是干什么的（简单版）
 
 - **`wish-prompt`**：提示词改写器（总纲）。你只有一句模糊需求时，把它改写成“夸张量化目标 + 底线 + 实证交付”的完整提示词；里面还附带一份可复制的提示词库（`references/prompt-library.md`）。
@@ -49,6 +60,7 @@
 - **`qq-email`**：QQ 邮箱收发（IMAP/SMTP，Node.js 脚本，凭据从环境变量读取）；发信、收信、查看正文、转发。
 - **`diagram-generation`**：生成自包含 HTML 架构图，用于 PR、任务计划或架构讲解的可视化。
 - **`markitdown`**：把 PDF / DOCX / PPTX / XLSX / 图片 / 音频 / HTML 等文件转成 Markdown（含 OCR 与转录）。
+- **`impeccable`**：评审并打磨现有界面的视觉层次、响应式布局和可访问性。
 - **`ui-ux-pro-max`**：Web / 移动端 UI/UX 设计知识库（风格、配色、字体、布局、图表与 10 种技术栈建议），用于规划、设计、评审与改进界面代码。
 
 ---
@@ -113,7 +125,7 @@ Copy-Item -Recurse -Force ".\perf-refactor" "$env:USERPROFILE\.claude\skills\"
 
 ## 给 AI 的决策指南（怎么使用、什么时候用、什么场景用）
 
-AI 拿到任务后**先读 `ai-memory` 的 `ME.md` / `AGENTS.md` 判断身份与约束，再按下面的任务反查表选 Skill**：命中就拉取对应目录、按 `SKILL.md` 的步骤与提示词模板执行；没命中就直接做，不要硬套。
+AI 拿到任务后**先读 `ai-memory` 的 `ME.md` / `AGENTS.md` 判断身份与约束，再按下面的任务反查表选 Skill**：命中先说明名称、用途、匹配理由，等用户确认后再读取对应目录、按 `SKILL.md` 的步骤与提示词模板执行；没命中就直接做，不要硬套。
 
 | 接到的任务 / 场景 | 该用哪个 Skill | 怎么用（一句话） | 什么时候不要用 |
 |---|---|---|---|
@@ -128,9 +140,11 @@ AI 拿到任务后**先读 `ai-memory` 的 `ME.md` / `AGENTS.md` 判断身份与
 | 收发 QQ 邮件（发信 / 查收 / 转发） | [`qq-email`](./qq-email/SKILL.md) | 用 Node.js 脚本走 IMAP/SMTP，凭据读环境变量 `QQ_EMAIL_ACCOUNT` / `QQ_EMAIL_AUTH_CODE` | 其他邮箱 |
 | 画架构图 / 数据流图 / PR 配图 | [`diagram-generation`](./diagram-generation/SKILL.md) | 生成自包含 HTML 图，可直接嵌入 PR 或设计文档 | 纯文字说明 |
 | 把 PDF / Office / 音视频 / 网页转成 Markdown | [`markitdown`](./markitdown/SKILL.md) | 调用转换工具保留结构，图片走 OCR、音频走转录 | 需要高保真原版式 |
-| 设计 / 评审 / 改进 Web 或移动端界面 | [`ui-ux-pro-max`](./ui-ux-pro-max/SKILL.md) | 按风格、配色、字体、布局与 UX 准则给出可落地建议 | 后端逻辑任务 |
+| 已有页面需要视觉诊断、层次调整或交付前打磨 | [impeccable](./impeccable/SKILL.md) | 按目标用户和屏幕尺寸定位问题，给出具体修改 | 纯后端任务 |
+| 设计 / 评审 / 改进 Web 或移动端界面 | [impeccable](./impeccable/SKILL.md) | 前端视觉评审与打磨 | 已有界面的排版、层次、响应式与可访问性 | “页面太挤”“报名按钮不突出”“手机端评审” |
+| [`ui-ux-pro-max`](./ui-ux-pro-max/SKILL.md) | 按风格、配色、字体、布局与 UX 准则给出可落地建议 | 后端逻辑任务 |
 
-**使用三步**：① 读 `SKILL.md`（含 YAML frontmatter 的触发条件与底线）→ ② 按其执行步骤、提示词模板与交付格式干活 → ③ 产出新经验或习惯变化，写回 `ai-memory` 的 `ME.md` / `HISTORY.md` 并 `sync.sh push`。
+**使用三步**：① 用户确认后读 `SKILL.md`（含 YAML frontmatter 的触发条件与底线）→ ② 按其执行步骤、提示词模板与交付格式干活 → ③ 产出新经验或习惯变化，写回 `ai-memory` 的 `ME.md` / `HISTORY.md` 并 `sync.sh push`。
 
 ---
 
@@ -171,6 +185,7 @@ skills/
 ├── qq-email/SKILL.md
 ├── diagram-generation/SKILL.md
 ├── markitdown/SKILL.md
+├── impeccable/  # SKILL.md、reference/、scripts/、agents/ 和上游许可
 ├── ui-ux-pro-max/SKILL.md
 └── .gitignore
 ```
@@ -180,6 +195,8 @@ skills/
 ---
 
 ## 常用场景示例
+
+- 活动页评审 → “用 impeccable 看这个手机报名页，指出最影响报名的两个问题，先给建议。”
 
 - 优化慢接口 → 触发 `perf-refactor`：“这个接口太慢了，帮我按 100 倍目标优化，先给基准数据。”
 - 修一个偶现 Bug → 触发 `bug-test`：“这个 Bug 偶现，帮我找根因并变成属性测试。”
@@ -243,3 +260,4 @@ git push origin main dev
 | `v1.2.0` | 2026-12-27 | 与 `ai-memory` 建立「大脑 → 手」关联；README 新增决策指南（按任务反查怎么使用 / 何时使用 / 适用场景）与新 Skill 收编规则、提交信息格式 |
 | `v1.3.0` | 2026-12-27 | 仓库由 `my_skills` 改名为 `skills`；公共目录定为 `D:\skills`，WorkBuddy / Claude Code / Codex 三端 `skills/` 全部目录联接指向它；收编各端独有 Skill（qq-email / diagram-generation / image-analysis / markitdown / ui-ux-pro-max），共 13 个 Skill |
 | `v1.4.0` | 2026-12-28 | 移除 `image-analysis` Skill（模型原生多模态已覆盖图片识别与 OCR，且顺带清理其中的明文 API key）；现共 12 个 Skill |
+| 未发版 | 2026-12-31 | 收编 [impeccable 4.13.22](https://github.com/pbakaus/impeccable/tree/98b3a9d307d5e2477bac5fba66b557c8728bf3ad/.agents/skills/impeccable)，保留上游 LICENSE 与 NOTICE；13 项技能按四类检索。 |
